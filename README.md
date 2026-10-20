@@ -47,7 +47,9 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Okay hello guys, react will work differently than most things you've done, I recommend using VScode for the IDE since thats what I use so ill be more likely to know whats going wrong if you cant get it to work.
+
+to open the project from VS code open the terminal and type "npm run dev", you may need to download Node or npm since we are not using docker
 
 ```bash
 npm run dev
