@@ -8,7 +8,7 @@ export default async function profilePage(){
     <main>
       <h1>Profile page</h1>
       <UserButton />
-      <p>View CV</p>
+      <p>View CV edit cv</p>
       <p>standard other settings</p>
     </main>
   )
