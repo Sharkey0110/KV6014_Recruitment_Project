@@ -10,7 +10,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <ClerkProvider>
       <html lang="en">
-        <body>{children}</body>
+        <body>
+          {children}
+          <p>bottom bar or side bar in desktop will go here</p>
+        </body>
       </html>
     </ClerkProvider>
   )
