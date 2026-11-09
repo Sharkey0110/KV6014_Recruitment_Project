@@ -15,13 +15,7 @@ export default clerkMiddleware(async (auth, req) => {
   const onboarded = sessionClaims?.metadata?.onboardingComplete
   const isOnboarding = path.startsWith("/onboarding")
 
-  if (
-  !onboarded &&
-  !isOnboarding &&
-  !path.startsWith("/profile") &&
-  !path.startsWith("/jobs") &&
-  !path.startsWith("/saved")
-) {
+  if (!onboarded && !isOnboarding && !path.startsWith("/profile")) {
   return NextResponse.redirect(new URL("/onboarding", req.url))
 }
   if (onboarded && isOnboarding) {
