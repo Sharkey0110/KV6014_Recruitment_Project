@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum EducationLevel {
+  SECONDARY
+  VOCATIONAL
+  ASSOCIATE
+  BACHELORS
+  MASTERS
+  DOCTORATE
+  OTHER
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+  INTERNSHIP
+  APPRENTICESHIP
+}
+
+// Reference tables
+
+model Skill {
+  id String @id @default(cuid())
+  name String @unique
+  category String?
+  cvSkills CvSkill[]
+  expSkills ExperienceSkill[]
+}
+
+model JobTitle {
+  id String @id @default(cuid())
+  name String @unique
+  occupation String?
+  experiences Experience[]
+}
+
+model Company {
+  id String @id @default(cuid())
+  name String @unique
+  experiences Experience[]
+}
+
+model Institution {
+  id String @id @default(cuid())
+  name String @unique
+  education Education[]
+}
+
+model FieldOfStudy {
+  id String @id @default(cuid())
+  name String @unique
+  education Education[]
+}
+
+model Certification {
+  id String @id @default(cuid())
+  name String
+  issuer String
+  holders CvCertification[]
+  @@unique([name, issuer])
+}
+
+
+
+
+//User data
+
+model Cv {
+  id String @id @default(cuid())
+  clerkId String @unique
+  isPublic Boolean @default(false)
+  skills CvSkill[]
+  experiences Experience[]
+  education Education[]
+  certifications CvCertification[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CvSkill {
+  id String @id @default(cuid())
+  cvId String
+  cv Cv     @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  skillId String
+  skill Skill  @relation(fields: [skillId], references: [id])
+  proficiency Int
+  yearsExperience Int?
+  @@unique([cvId, skillId])
+  @@index([skillId])
+}
+
+model Experience {
+  id String @id @default(cuid())
+  cvId String
+  cv Cv @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  jobTitleId String
+  jobTitle JobTitle @relation(fields: [jobTitleId], references: [id])
+  companyId String
+  company Company @relation(fields: [companyId], references: [id])
+  employmentType EmploymentType
+  startDate DateTime
+  endDate DateTime? 
+  details String?         
+  skills ExperienceSkill[]
+  @@index([cvId])
+  @@index([jobTitleId])
+}
+
+model ExperienceSkill {
+  experienceId String
+  experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  skillId String
+  skill Skill @relation(fields: [skillId], references: [id])
+  @@id([experienceId, skillId])
+  @@index([skillId])
+}
+
+model Education {
+  id String @id @default(cuid())
+  cvId String
+  cv Cv @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  institutionId String
+  institution Institution @relation(fields: [institutionId], references: [id])
+  fieldId String
+  field FieldOfStudy @relation(fields: [fieldId], references: [id])
+  level EducationLevel
+  startYear Int?
+  endYear Int?
+  details String?                
+  @@index([cvId])
+  @@index([fieldId])
+}
+
+model CvCertification {
+  id String @id @default(cuid())
+  cvId String
+  cv Cv @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  certificationId String
+  certification Certification @relation(fields: [certificationId], references: [id])
+  issuedYear Int?
+  expiresYear Int?
+  @@unique([cvId, certificationId])
+  @@index([certificationId])
+}

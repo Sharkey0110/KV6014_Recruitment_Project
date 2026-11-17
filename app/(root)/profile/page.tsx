@@ -4,6 +4,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 export default async function ProfilePage() {
   await auth.protect();
 
+
   const user = await currentUser();
   const email = user?.emailAddresses[0]?.emailAddress;
 
