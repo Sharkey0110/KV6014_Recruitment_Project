@@ -1,8 +1,9 @@
 "use client"
 
-import { NavItem } from "@/types";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
+export type NavItem = { href: string; label: string };
 
 export default function Navbar({ items }: { items: NavItem[]}){
   const pathname = usePathname()

@@ -90,10 +90,10 @@ model Cv {
 model CvSkill {
   id String @id @default(cuid())
   cvId String
-  cv Cv     @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  cv Cv @relation(fields: [cvId], references: [id], onDelete: Cascade)
   skillId String
-  skill Skill  @relation(fields: [skillId], references: [id])
-  proficiency Int
+  skill Skill @relation(fields: [skillId], references: [id])
+  proficiency Int?          // was: Int
   yearsExperience Int?
   @@unique([cvId, skillId])
   @@index([skillId])

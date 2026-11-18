@@ -187,7 +187,7 @@ export type CvSkillGroupByOutputType = {
   id: string
   cvId: string
   skillId: string
-  proficiency: number
+  proficiency: number | null
   yearsExperience: number | null
   _count: CvSkillCountAggregateOutputType | null
   _avg: CvSkillAvgAggregateOutputType | null
@@ -218,7 +218,7 @@ export type CvSkillWhereInput = {
   id?: Prisma.StringFilter<"CvSkill"> | string
   cvId?: Prisma.StringFilter<"CvSkill"> | string
   skillId?: Prisma.StringFilter<"CvSkill"> | string
-  proficiency?: Prisma.IntFilter<"CvSkill"> | number
+  proficiency?: Prisma.IntNullableFilter<"CvSkill"> | number | null
   yearsExperience?: Prisma.IntNullableFilter<"CvSkill"> | number | null
   cv?: Prisma.XOR<Prisma.CvScalarRelationFilter, Prisma.CvWhereInput>
   skill?: Prisma.XOR<Prisma.SkillScalarRelationFilter, Prisma.SkillWhereInput>
@@ -228,7 +228,7 @@ export type CvSkillOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   cvId?: Prisma.SortOrder
   skillId?: Prisma.SortOrder
-  proficiency?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrderInput | Prisma.SortOrder
   yearsExperience?: Prisma.SortOrderInput | Prisma.SortOrder
   cv?: Prisma.CvOrderByWithRelationInput
   skill?: Prisma.SkillOrderByWithRelationInput
@@ -242,7 +242,7 @@ export type CvSkillWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CvSkillWhereInput | Prisma.CvSkillWhereInput[]
   cvId?: Prisma.StringFilter<"CvSkill"> | string
   skillId?: Prisma.StringFilter<"CvSkill"> | string
-  proficiency?: Prisma.IntFilter<"CvSkill"> | number
+  proficiency?: Prisma.IntNullableFilter<"CvSkill"> | number | null
   yearsExperience?: Prisma.IntNullableFilter<"CvSkill"> | number | null
   cv?: Prisma.XOR<Prisma.CvScalarRelationFilter, Prisma.CvWhereInput>
   skill?: Prisma.XOR<Prisma.SkillScalarRelationFilter, Prisma.SkillWhereInput>
@@ -252,7 +252,7 @@ export type CvSkillOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   cvId?: Prisma.SortOrder
   skillId?: Prisma.SortOrder
-  proficiency?: Prisma.SortOrder
+  proficiency?: Prisma.SortOrderInput | Prisma.SortOrder
   yearsExperience?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CvSkillCountOrderByAggregateInput
   _avg?: Prisma.CvSkillAvgOrderByAggregateInput
@@ -268,13 +268,13 @@ export type CvSkillScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"CvSkill"> | string
   cvId?: Prisma.StringWithAggregatesFilter<"CvSkill"> | string
   skillId?: Prisma.StringWithAggregatesFilter<"CvSkill"> | string
-  proficiency?: Prisma.IntWithAggregatesFilter<"CvSkill"> | number
+  proficiency?: Prisma.IntNullableWithAggregatesFilter<"CvSkill"> | number | null
   yearsExperience?: Prisma.IntNullableWithAggregatesFilter<"CvSkill"> | number | null
 }
 
 export type CvSkillCreateInput = {
   id?: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
   cv: Prisma.CvCreateNestedOneWithoutSkillsInput
   skill: Prisma.SkillCreateNestedOneWithoutCvSkillsInput
@@ -284,13 +284,13 @@ export type CvSkillUncheckedCreateInput = {
   id?: string
   cvId: string
   skillId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
 export type CvSkillUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cv?: Prisma.CvUpdateOneRequiredWithoutSkillsNestedInput
   skill?: Prisma.SkillUpdateOneRequiredWithoutCvSkillsNestedInput
@@ -300,7 +300,7 @@ export type CvSkillUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   skillId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -308,13 +308,13 @@ export type CvSkillCreateManyInput = {
   id?: string
   cvId: string
   skillId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
 export type CvSkillUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -322,7 +322,7 @@ export type CvSkillUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   skillId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -459,14 +459,6 @@ export type CvSkillUncheckedUpdateManyWithoutCvNestedInput = {
   deleteMany?: Prisma.CvSkillScalarWhereInput | Prisma.CvSkillScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -477,7 +469,7 @@ export type NullableIntFieldUpdateOperationsInput = {
 
 export type CvSkillCreateWithoutSkillInput = {
   id?: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
   cv: Prisma.CvCreateNestedOneWithoutSkillsInput
 }
@@ -485,7 +477,7 @@ export type CvSkillCreateWithoutSkillInput = {
 export type CvSkillUncheckedCreateWithoutSkillInput = {
   id?: string
   cvId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
@@ -522,13 +514,13 @@ export type CvSkillScalarWhereInput = {
   id?: Prisma.StringFilter<"CvSkill"> | string
   cvId?: Prisma.StringFilter<"CvSkill"> | string
   skillId?: Prisma.StringFilter<"CvSkill"> | string
-  proficiency?: Prisma.IntFilter<"CvSkill"> | number
+  proficiency?: Prisma.IntNullableFilter<"CvSkill"> | number | null
   yearsExperience?: Prisma.IntNullableFilter<"CvSkill"> | number | null
 }
 
 export type CvSkillCreateWithoutCvInput = {
   id?: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
   skill: Prisma.SkillCreateNestedOneWithoutCvSkillsInput
 }
@@ -536,7 +528,7 @@ export type CvSkillCreateWithoutCvInput = {
 export type CvSkillUncheckedCreateWithoutCvInput = {
   id?: string
   skillId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
@@ -569,13 +561,13 @@ export type CvSkillUpdateManyWithWhereWithoutCvInput = {
 export type CvSkillCreateManySkillInput = {
   id?: string
   cvId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
 export type CvSkillUpdateWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   cv?: Prisma.CvUpdateOneRequiredWithoutSkillsNestedInput
 }
@@ -583,27 +575,27 @@ export type CvSkillUpdateWithoutSkillInput = {
 export type CvSkillUncheckedUpdateWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CvSkillUncheckedUpdateManyWithoutSkillInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CvSkillCreateManyCvInput = {
   id?: string
   skillId: string
-  proficiency: number
+  proficiency?: number | null
   yearsExperience?: number | null
 }
 
 export type CvSkillUpdateWithoutCvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   skill?: Prisma.SkillUpdateOneRequiredWithoutCvSkillsNestedInput
 }
@@ -611,14 +603,14 @@ export type CvSkillUpdateWithoutCvInput = {
 export type CvSkillUncheckedUpdateWithoutCvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   skillId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CvSkillUncheckedUpdateManyWithoutCvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   skillId?: Prisma.StringFieldUpdateOperationsInput | string
-  proficiency?: Prisma.IntFieldUpdateOperationsInput | number
+  proficiency?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   yearsExperience?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
@@ -686,7 +678,7 @@ export type $CvSkillPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     cvId: string
     skillId: string
-    proficiency: number
+    proficiency: number | null
     yearsExperience: number | null
   }, ExtArgs["result"]["cvSkill"]>
   composites: {}

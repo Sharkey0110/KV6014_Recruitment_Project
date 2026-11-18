@@ -1,12 +1,20 @@
+import { prisma } from "@/lib/prisma";
 import { UserButton } from "@clerk/nextjs";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import Link from "next/link";
 
 export default async function ProfilePage() {
   await auth.protect();
 
-
   const user = await currentUser();
+  const { userId } = await auth()
+  if (!userId) throw new Error("Unauthorized");
+
   const email = user?.emailAddresses[0]?.emailAddress;
+
+  const cv = await prisma.cv.findUnique({
+    where: { clerkId: userId }, select: { _count: { select: { skills: true, experiences: true, education: true}}}
+  });
 
   return (
     <main className="mx-auto min-h-screen max-w-4xl px-6 py-12">
@@ -41,26 +49,18 @@ export default async function ProfilePage() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-4">
-          <button
-            type="button"
-            disabled
-            className="cursor-not-allowed rounded-lg bg-gray-200 px-5 py-2.5 font-medium text-gray-500"
-          >
-            View CV
+          <button>
+            <Link href={`/profile/${userId}`} className="text-white">
+              View CV
+            </Link>
           </button>
 
-          <button
-            type="button"
-            disabled
-            className="cursor-not-allowed rounded-lg bg-gray-200 px-5 py-2.5 font-medium text-gray-500"
-          >
-            Edit CV
+          <button>
+            <Link href={`/profile/${userId}/edit`} className="text-white">
+              Edit CV
+            </Link>
           </button>
         </div>
-
-        <p className="mt-4 text-sm text-gray-500">
-          CV functionality will be available in a future update
-        </p>
       </section>
     </main>
   );
