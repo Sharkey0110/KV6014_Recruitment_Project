@@ -78,7 +78,9 @@ model Certification {
 model Cv {
   id String @id @default(cuid())
   clerkId String @unique
-  isPublic Boolean @default(false)
+  fullName String @default("")
+  email String @default("")
+  phone String @default("")
   skills CvSkill[]
   experiences Experience[]
   education Education[]
@@ -90,10 +92,10 @@ model Cv {
 model CvSkill {
   id String @id @default(cuid())
   cvId String
-  cv Cv     @relation(fields: [cvId], references: [id], onDelete: Cascade)
+  cv Cv @relation(fields: [cvId], references: [id], onDelete: Cascade)
   skillId String
-  skill Skill  @relation(fields: [skillId], references: [id])
-  proficiency Int
+  skill Skill @relation(fields: [skillId], references: [id])
+  proficiency Int?          // was: Int
   yearsExperience Int?
   @@unique([cvId, skillId])
   @@index([skillId])

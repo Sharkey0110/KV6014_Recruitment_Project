@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Cv" ADD COLUMN     "email" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "fullName" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "phone" TEXT NOT NULL DEFAULT '';
