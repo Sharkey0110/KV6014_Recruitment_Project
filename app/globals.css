@@ -184,7 +184,7 @@ Global styles for Recruitr
   }
 
   main p {
-    color: var(--muted);
+    color: var(--foreground);
   }
 
   a {
@@ -225,6 +225,10 @@ Global styles for Recruitr
     opacity: 0.6;
     cursor: not-allowed;
   }
+
+  button[data-slot],
+  input[data-slot],
+  textarea[data-slot] {color: var(--foreground)}
 
   :focus-visible {
     outline: 2px solid var(--brand);
@@ -326,7 +330,7 @@ Global styles for Recruitr
   }
 
   .muted {
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   .error {
@@ -355,7 +359,7 @@ body > p,
   justify-content: center;
   background: var(--surface);
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.8rem;
   text-align: center;
 }

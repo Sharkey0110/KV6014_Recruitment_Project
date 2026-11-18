@@ -29,20 +29,18 @@ export default async function ViewCvPage({ params }: { params: Promise<{ id: str
   const isOwner = userId === id;
 
   if (!cv) {
-    if (isOwner) redirect(`/profile/${id}/edit`); // no CV yet, send the owner to create one
-    notFound();                                   // someone else's page with no CV
+    if (isOwner) redirect(`/profile/${id}/edit`);
+    notFound();                                
   }
-
-  if (!cv.isPublic && !isOwner) notFound();       // private CVs are owner-only
 
   return (
     <div className="mx-auto max-w-2xl space-y-8 p-6">
-      {isOwner && (
-        <div>
-          <Link href={`/profile/${id}/edit`} className="underline">Edit CV</Link>
-          {!cv.isPublic && <p>Only you can see this CV (it's private).</p>}
-        </div>
-      )}
+
+      <section className="space-y-1">
+        <h1 className="text-2xl font-semibold">{cv.fullName}</h1>
+        {cv.email && <p>{cv.email}</p>}
+        {cv.phone && <p>{cv.phone}</p>}
+      </section>
 
       <section className="space-y-4">
         <h2 className="text-xl font-semibold">Jobs</h2>

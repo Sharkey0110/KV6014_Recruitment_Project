@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@clerk/nextjs/server";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { cvSchema, type CvInput } from "@/lib/cvSchema";
 
@@ -16,14 +17,16 @@ export async function saveCv(input: CvInput) {
     async (tx) => {
       const cv = await tx.cv.upsert({
         where: { clerkId: userId },
-        update: { isPublic: data.isPublic },
-        create: { clerkId: userId, isPublic: data.isPublic },
+        update: { fullName: data.fullName, email: data.email, phone: data.phone },
+        create: { clerkId: userId, fullName: data.fullName, email: data.email, phone: data.phone },
       });
 
       await tx.cvSkill.deleteMany({ where: { cvId: cv.id } });
       await tx.experience.deleteMany({ where: { cvId: cv.id } });
       await tx.education.deleteMany({ where: { cvId: cv.id } });
       await tx.cvCertification.deleteMany({ where: { cvId: cv.id } });
+
+
 
       await tx.cvSkill.createMany({
         data: data.skills.map((s) => ({
@@ -53,6 +56,8 @@ export async function saveCv(input: CvInput) {
         });
       }
 
+
+
       await tx.education.createMany({
         data: data.education.map((e) => ({
           cvId: cv.id,
@@ -65,6 +70,8 @@ export async function saveCv(input: CvInput) {
         })),
       });
 
+
+
       await tx.cvCertification.createMany({
         data: data.certifications.map((c) => ({
           cvId: cv.id,
@@ -75,6 +82,9 @@ export async function saveCv(input: CvInput) {
         skipDuplicates: true,
       });
     },
-    { timeout: 20000 }
+    { timeout: 20000 } 
   );
+
+
+  revalidatePath(`/profile/${userId}`);
 }

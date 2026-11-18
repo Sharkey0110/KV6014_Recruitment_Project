@@ -5,11 +5,7 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useFieldArray, Controller, FormProvider } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldLabel } from "@/components/ui/field";
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from "@/components/ui/select";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import { cvSchema, type CvInput } from "@/lib/cvSchema";
 import { labelFor, type CvOptions } from "@/lib/cvOptions";
 import { SelectField, TextField } from "./CvFields";
@@ -17,7 +13,7 @@ import { JobEdit } from "@/components/shared/JobSection";
 import { EducationEdit } from "@/components/shared/EducationSection";
 import { saveCv } from "@/lib/cvActions";
 
-// What a new, empty row looks like when you click "Add ..."
+
 const EMPTY_JOB: CvInput["experiences"][number] = {
   jobTitleId: "", companyId: "", employmentType: "FULL_TIME",
   startDate: "", endDate: "", details: "", skills: [],
@@ -30,12 +26,8 @@ const EMPTY_CERT: CvInput["certifications"][number] = {
   certificationId: "", issuedYear: "", expiresYear: "",
 };
 
-export default function CvForm({
-  userId, fullName, email, initial, options,
-}: {
+export default function CvForm({userId, initial, options,}: {
   userId: string;
-  fullName: string;
-  email: string;
   initial: CvInput;
   options: CvOptions;
 }) {
@@ -52,7 +44,6 @@ export default function CvForm({
   const education = useFieldArray({ control: form.control, name: "education" });
   const certifications = useFieldArray({ control: form.control, name: "certifications" });
 
-  // Skills already picked, so the dropdown can hide them
   const chosenSkillIds = form.watch("skills").map((s) => s.skillId);
 
   async function onSubmit(values: CvInput) {
@@ -71,28 +62,13 @@ export default function CvForm({
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="mx-auto max-w-2xl space-y-8 p-6">
 
-        {/* ---------- Basic info ---------- */}
-        <section className="space-y-2">
-          <h2 className="text-xl font-semibold">Basic info</h2>
-          <p>{fullName}</p>
-          <p>{email}</p>
-          <Controller
-            control={form.control}
-            name="isPublic"
-            render={({ field }) => (
-              <Field orientation="horizontal">
-                <Checkbox
-                  id={field.name}
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-                <FieldLabel htmlFor={field.name}>Make my CV public</FieldLabel>
-              </Field>
-            )}
-          />
+          <section className="space-y-4">
+            <h2 className="text-xl font-semibold">Basic info</h2>
+            <TextField name="fullName" label="Full name" />
+            <TextField name="email" label="Email" type="email" />
+            <TextField name="phone" label="Phone number" type="tel" />
         </section>
-
-        {/* ---------- Jobs ---------- */}
+        
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">Jobs</h2>
           {experiences.fields.map((item, index) => (
@@ -108,7 +84,8 @@ export default function CvForm({
           </Button>
         </section>
 
-        {/* ---------- Education ---------- */}
+
+
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">Education</h2>
           {education.fields.map((item, index) => (
@@ -124,7 +101,9 @@ export default function CvForm({
           </Button>
         </section>
 
-        {/* ---------- Skills ---------- */}
+
+
+
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">Skills</h2>
 
@@ -160,7 +139,9 @@ export default function CvForm({
           </Select>
         </section>
 
-        {/* ---------- Certifications ---------- */}
+
+
+
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">Certifications</h2>
           {certifications.fields.map((item, index) => (

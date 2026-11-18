@@ -78,7 +78,9 @@ model Certification {
 model Cv {
   id String @id @default(cuid())
   clerkId String @unique
-  isPublic Boolean @default(false)
+  fullName String @default("")
+  email String @default("")
+  phone String @default("")
   skills CvSkill[]
   experiences Experience[]
   education Education[]

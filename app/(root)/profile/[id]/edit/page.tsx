@@ -35,10 +35,10 @@ export default async function EditCvPage({ params }: { params: Promise<{ id: str
 
   // Database values -> form values (everything becomes a string)
   const initial: CvInput = {
-    isPublic: cv?.isPublic ?? false,
-    skills: (cv?.skills ?? []).map((s) => ({
-      skillId: s.skillId,
-    })),
+    fullName: cv?.fullName || user?.fullName || "",
+    email: cv?.email || user?.primaryEmailAddress?.emailAddress || "",
+    phone: cv?.phone || user?.primaryPhoneNumber?.phoneNumber || "",
+    skills: (cv?.skills ?? []).map((s) => ({skillId: s.skillId,})),
     experiences: (cv?.experiences ?? []).map((e) => ({
       jobTitleId: e.jobTitleId,
       companyId: e.companyId,
@@ -66,8 +66,6 @@ export default async function EditCvPage({ params }: { params: Promise<{ id: str
   return (
     <CvForm
       userId={userId}
-      fullName={user?.fullName ?? ""}
-      email={user?.primaryEmailAddress?.emailAddress ?? ""}
       initial={initial}
       options={{
         skills: toOptions(skills),

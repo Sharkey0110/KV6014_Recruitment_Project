@@ -76,7 +76,8 @@ export function SelectField({
           <Select
             name={field.name}
             value={field.value as string}
-            onValueChange={field.onChange}
+            onValueChange={(v) => field.onChange(v ?? "")}
+            items={options}
           >
             <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
               <SelectValue placeholder="Choose..." />

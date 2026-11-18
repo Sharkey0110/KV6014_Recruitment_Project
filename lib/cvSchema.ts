@@ -4,7 +4,10 @@ const required = z.string().min(1, "Required");
 const year = z.string().regex(/^(\d{4})?$/, "Use a 4 digit year, or leave empty");
 
 export const cvSchema = z.object({
-  isPublic: z.boolean(),
+
+  fullName: required,
+  email: z.email("Enter a valid email"),
+  phone: z.string(),
 
   skills: z.array(
     z.object({

@@ -135,7 +135,9 @@ export type CertificationScalarFieldEnum = (typeof CertificationScalarFieldEnum)
 export const CvScalarFieldEnum = {
   id: 'id',
   clerkId: 'clerkId',
-  isPublic: 'isPublic',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

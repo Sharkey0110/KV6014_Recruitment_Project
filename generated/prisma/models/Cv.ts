@@ -27,7 +27,9 @@ export type AggregateCv = {
 export type CvMinAggregateOutputType = {
   id: string | null
   clerkId: string | null
-  isPublic: boolean | null
+  fullName: string | null
+  email: string | null
+  phone: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -35,7 +37,9 @@ export type CvMinAggregateOutputType = {
 export type CvMaxAggregateOutputType = {
   id: string | null
   clerkId: string | null
-  isPublic: boolean | null
+  fullName: string | null
+  email: string | null
+  phone: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,7 +47,9 @@ export type CvMaxAggregateOutputType = {
 export type CvCountAggregateOutputType = {
   id: number
   clerkId: number
-  isPublic: number
+  fullName: number
+  email: number
+  phone: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -53,7 +59,9 @@ export type CvCountAggregateOutputType = {
 export type CvMinAggregateInputType = {
   id?: true
   clerkId?: true
-  isPublic?: true
+  fullName?: true
+  email?: true
+  phone?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -61,7 +69,9 @@ export type CvMinAggregateInputType = {
 export type CvMaxAggregateInputType = {
   id?: true
   clerkId?: true
-  isPublic?: true
+  fullName?: true
+  email?: true
+  phone?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -69,7 +79,9 @@ export type CvMaxAggregateInputType = {
 export type CvCountAggregateInputType = {
   id?: true
   clerkId?: true
-  isPublic?: true
+  fullName?: true
+  email?: true
+  phone?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -150,7 +162,9 @@ export type CvGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type CvGroupByOutputType = {
   id: string
   clerkId: string
-  isPublic: boolean
+  fullName: string
+  email: string
+  phone: string
   createdAt: Date
   updatedAt: Date
   _count: CvCountAggregateOutputType | null
@@ -179,7 +193,9 @@ export type CvWhereInput = {
   NOT?: Prisma.CvWhereInput | Prisma.CvWhereInput[]
   id?: Prisma.StringFilter<"Cv"> | string
   clerkId?: Prisma.StringFilter<"Cv"> | string
-  isPublic?: Prisma.BoolFilter<"Cv"> | boolean
+  fullName?: Prisma.StringFilter<"Cv"> | string
+  email?: Prisma.StringFilter<"Cv"> | string
+  phone?: Prisma.StringFilter<"Cv"> | string
   createdAt?: Prisma.DateTimeFilter<"Cv"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cv"> | Date | string
   skills?: Prisma.CvSkillListRelationFilter
@@ -191,7 +207,9 @@ export type CvWhereInput = {
 export type CvOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   clerkId?: Prisma.SortOrder
-  isPublic?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   skills?: Prisma.CvSkillOrderByRelationAggregateInput
@@ -206,7 +224,9 @@ export type CvWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CvWhereInput | Prisma.CvWhereInput[]
   OR?: Prisma.CvWhereInput[]
   NOT?: Prisma.CvWhereInput | Prisma.CvWhereInput[]
-  isPublic?: Prisma.BoolFilter<"Cv"> | boolean
+  fullName?: Prisma.StringFilter<"Cv"> | string
+  email?: Prisma.StringFilter<"Cv"> | string
+  phone?: Prisma.StringFilter<"Cv"> | string
   createdAt?: Prisma.DateTimeFilter<"Cv"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Cv"> | Date | string
   skills?: Prisma.CvSkillListRelationFilter
@@ -218,7 +238,9 @@ export type CvWhereUniqueInput = Prisma.AtLeast<{
 export type CvOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   clerkId?: Prisma.SortOrder
-  isPublic?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CvCountOrderByAggregateInput
@@ -232,7 +254,9 @@ export type CvScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CvScalarWhereWithAggregatesInput | Prisma.CvScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Cv"> | string
   clerkId?: Prisma.StringWithAggregatesFilter<"Cv"> | string
-  isPublic?: Prisma.BoolWithAggregatesFilter<"Cv"> | boolean
+  fullName?: Prisma.StringWithAggregatesFilter<"Cv"> | string
+  email?: Prisma.StringWithAggregatesFilter<"Cv"> | string
+  phone?: Prisma.StringWithAggregatesFilter<"Cv"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Cv"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Cv"> | Date | string
 }
@@ -240,7 +264,9 @@ export type CvScalarWhereWithAggregatesInput = {
 export type CvCreateInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillCreateNestedManyWithoutCvInput
@@ -252,7 +278,9 @@ export type CvCreateInput = {
 export type CvUncheckedCreateInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillUncheckedCreateNestedManyWithoutCvInput
@@ -264,7 +292,9 @@ export type CvUncheckedCreateInput = {
 export type CvUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUpdateManyWithoutCvNestedInput
@@ -276,7 +306,9 @@ export type CvUpdateInput = {
 export type CvUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUncheckedUpdateManyWithoutCvNestedInput
@@ -288,7 +320,9 @@ export type CvUncheckedUpdateInput = {
 export type CvCreateManyInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -296,7 +330,9 @@ export type CvCreateManyInput = {
 export type CvUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -304,7 +340,9 @@ export type CvUpdateManyMutationInput = {
 export type CvUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -312,7 +350,9 @@ export type CvUncheckedUpdateManyInput = {
 export type CvCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   clerkId?: Prisma.SortOrder
-  isPublic?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -320,7 +360,9 @@ export type CvCountOrderByAggregateInput = {
 export type CvMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   clerkId?: Prisma.SortOrder
-  isPublic?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -328,7 +370,9 @@ export type CvMaxOrderByAggregateInput = {
 export type CvMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   clerkId?: Prisma.SortOrder
-  isPublic?: Prisma.SortOrder
+  fullName?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -336,10 +380,6 @@ export type CvMinOrderByAggregateInput = {
 export type CvScalarRelationFilter = {
   is?: Prisma.CvWhereInput
   isNot?: Prisma.CvWhereInput
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -405,7 +445,9 @@ export type CvUpdateOneRequiredWithoutCertificationsNestedInput = {
 export type CvCreateWithoutSkillsInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   experiences?: Prisma.ExperienceCreateNestedManyWithoutCvInput
@@ -416,7 +458,9 @@ export type CvCreateWithoutSkillsInput = {
 export type CvUncheckedCreateWithoutSkillsInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutCvInput
@@ -443,7 +487,9 @@ export type CvUpdateToOneWithWhereWithoutSkillsInput = {
 export type CvUpdateWithoutSkillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.ExperienceUpdateManyWithoutCvNestedInput
@@ -454,7 +500,9 @@ export type CvUpdateWithoutSkillsInput = {
 export type CvUncheckedUpdateWithoutSkillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutCvNestedInput
@@ -465,7 +513,9 @@ export type CvUncheckedUpdateWithoutSkillsInput = {
 export type CvCreateWithoutExperiencesInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillCreateNestedManyWithoutCvInput
@@ -476,7 +526,9 @@ export type CvCreateWithoutExperiencesInput = {
 export type CvUncheckedCreateWithoutExperiencesInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillUncheckedCreateNestedManyWithoutCvInput
@@ -503,7 +555,9 @@ export type CvUpdateToOneWithWhereWithoutExperiencesInput = {
 export type CvUpdateWithoutExperiencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUpdateManyWithoutCvNestedInput
@@ -514,7 +568,9 @@ export type CvUpdateWithoutExperiencesInput = {
 export type CvUncheckedUpdateWithoutExperiencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUncheckedUpdateManyWithoutCvNestedInput
@@ -525,7 +581,9 @@ export type CvUncheckedUpdateWithoutExperiencesInput = {
 export type CvCreateWithoutEducationInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillCreateNestedManyWithoutCvInput
@@ -536,7 +594,9 @@ export type CvCreateWithoutEducationInput = {
 export type CvUncheckedCreateWithoutEducationInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillUncheckedCreateNestedManyWithoutCvInput
@@ -563,7 +623,9 @@ export type CvUpdateToOneWithWhereWithoutEducationInput = {
 export type CvUpdateWithoutEducationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUpdateManyWithoutCvNestedInput
@@ -574,7 +636,9 @@ export type CvUpdateWithoutEducationInput = {
 export type CvUncheckedUpdateWithoutEducationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUncheckedUpdateManyWithoutCvNestedInput
@@ -585,7 +649,9 @@ export type CvUncheckedUpdateWithoutEducationInput = {
 export type CvCreateWithoutCertificationsInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillCreateNestedManyWithoutCvInput
@@ -596,7 +662,9 @@ export type CvCreateWithoutCertificationsInput = {
 export type CvUncheckedCreateWithoutCertificationsInput = {
   id?: string
   clerkId: string
-  isPublic?: boolean
+  fullName?: string
+  email?: string
+  phone?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   skills?: Prisma.CvSkillUncheckedCreateNestedManyWithoutCvInput
@@ -623,7 +691,9 @@ export type CvUpdateToOneWithWhereWithoutCertificationsInput = {
 export type CvUpdateWithoutCertificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUpdateManyWithoutCvNestedInput
@@ -634,7 +704,9 @@ export type CvUpdateWithoutCertificationsInput = {
 export type CvUncheckedUpdateWithoutCertificationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   clerkId?: Prisma.StringFieldUpdateOperationsInput | string
-  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   skills?: Prisma.CvSkillUncheckedUpdateManyWithoutCvNestedInput
@@ -703,7 +775,9 @@ export type CvCountOutputTypeCountCertificationsArgs<ExtArgs extends runtime.Typ
 export type CvSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   clerkId?: boolean
-  isPublic?: boolean
+  fullName?: boolean
+  email?: boolean
+  phone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   skills?: boolean | Prisma.Cv$skillsArgs<ExtArgs>
@@ -716,7 +790,9 @@ export type CvSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type CvSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   clerkId?: boolean
-  isPublic?: boolean
+  fullName?: boolean
+  email?: boolean
+  phone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["cv"]>
@@ -724,7 +800,9 @@ export type CvSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions
 export type CvSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   clerkId?: boolean
-  isPublic?: boolean
+  fullName?: boolean
+  email?: boolean
+  phone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["cv"]>
@@ -732,12 +810,14 @@ export type CvSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions
 export type CvSelectScalar = {
   id?: boolean
   clerkId?: boolean
-  isPublic?: boolean
+  fullName?: boolean
+  email?: boolean
+  phone?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CvOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "isPublic" | "createdAt" | "updatedAt", ExtArgs["result"]["cv"]>
+export type CvOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "fullName" | "email" | "phone" | "createdAt" | "updatedAt", ExtArgs["result"]["cv"]>
 export type CvInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   skills?: boolean | Prisma.Cv$skillsArgs<ExtArgs>
   experiences?: boolean | Prisma.Cv$experiencesArgs<ExtArgs>
@@ -759,7 +839,9 @@ export type $CvPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     clerkId: string
-    isPublic: boolean
+    fullName: string
+    email: string
+    phone: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["cv"]>
@@ -1191,7 +1273,9 @@ export interface Prisma__CvClient<T, Null = never, ExtArgs extends runtime.Types
 export interface CvFieldRefs {
   readonly id: Prisma.FieldRef<"Cv", 'String'>
   readonly clerkId: Prisma.FieldRef<"Cv", 'String'>
-  readonly isPublic: Prisma.FieldRef<"Cv", 'Boolean'>
+  readonly fullName: Prisma.FieldRef<"Cv", 'String'>
+  readonly email: Prisma.FieldRef<"Cv", 'String'>
+  readonly phone: Prisma.FieldRef<"Cv", 'String'>
   readonly createdAt: Prisma.FieldRef<"Cv", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Cv", 'DateTime'>
 }
