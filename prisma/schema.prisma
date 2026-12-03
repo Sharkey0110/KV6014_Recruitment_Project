@@ -154,3 +154,14 @@ model CvCertification {
   @@unique([cvId, certificationId])
   @@index([certificationId])
 }
+
+model Job {
+  id String @id @default(cuid())
+  title String
+  company String
+  location String
+  salary String
+  jobType String
+  description String
+  createdAt DateTime @default(now())
+}
