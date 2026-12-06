@@ -26,8 +26,8 @@ export function EducationEdit({ index, options, onRemove }: {
         <SelectField name={`education.${index}.fieldId`} label="Field of study" options={options.fields}/>
         <SelectField name={`education.${index}.level`} label="Level" options={EDUCATION_LEVELS}/>
         <div />
-        <TextField name={`education.${index}.startYear`} label="Start year" placeholder="2019"/>
-        <TextField name={`education.${index}.endYear`} label="End year (empty if in progress)" placeholder="2022"/>
+        <TextField name={`education.${index}.startYear`} label="Start year" placeholder="2026"/>
+        <TextField name={`education.${index}.endYear`} label="End year (empty if current)" placeholder="2026"/>
       </div>
       <TextAreaField name={`education.${index}.details`} label="Details"/>
 

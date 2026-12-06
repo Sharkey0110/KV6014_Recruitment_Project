@@ -45,6 +45,7 @@ export default function CvForm({
   const education = useFieldArray({ control: form.control, name: "education" });
   const certifications = useFieldArray({ control: form.control, name: "certifications" });
 
+  // Skills already picked, so the dropdown can hide them
   const chosenSkillIds = form.watch("skills").map((s) => s.skillId);
 
   async function onSubmit(values: CvInput) {
@@ -93,6 +94,8 @@ export default function CvForm({
               </Button>
             </section>
 
+
+            {/*Education */}
             <section className="card space-y-4">
               <h2>Education</h2>
               {education.fields.map((item, index) => (
@@ -151,16 +154,16 @@ export default function CvForm({
             </div>
           </section>
 
-          {/*Certs */}
+          {/*Info */}
           <section className="card space-y-4">
             <h2>Certifications</h2>
             <div className="grid gap-4 lg:grid-cols-2">
               {certifications.fields.map((item, index) => (
                 <div key={item.id} className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
-                  <SelectField name={`certifications.${index}.certificationId`} label="Certification" options={options.certifications}/>
+                  <SelectField name={`certifications.${index}.certificationId`} label="Certification" options={options.certifications} />
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <TextField name={`certifications.${index}.issuedYear`} label="Year issued" placeholder="2023"/>
-                    <TextField name={`certifications.${index}.expiresYear`} label="Year expires (optional)" placeholder="2026"/>
+                    <TextField name={`certifications.${index}.issuedYear`} label="Year issued" placeholder="2023" />
+                    <TextField name={`certifications.${index}.expiresYear`} label="Year expires (optional)" placeholder="2026" />
                   </div>
                   <Button type="button" variant="outline" onClick={() => certifications.remove(index)}>
                     Remove certification

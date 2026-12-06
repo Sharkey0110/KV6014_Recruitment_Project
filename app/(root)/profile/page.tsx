@@ -54,12 +54,6 @@ export default async function ProfilePage() {
               View CV
             </Link>
           </button>
-
-          <button>
-            <Link href={`/profile/${userId}/edit`} className="text-white">
-              Edit CV
-            </Link>
-          </button>
         </div>
       </section>
     </main>
