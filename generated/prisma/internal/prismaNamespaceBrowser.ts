@@ -62,7 +62,8 @@ export const ModelName = {
   Experience: 'Experience',
   ExperienceSkill: 'ExperienceSkill',
   Education: 'Education',
-  CvCertification: 'CvCertification'
+  CvCertification: 'CvCertification',
+  Job: 'Job'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -201,6 +202,20 @@ export const CvCertificationScalarFieldEnum = {
 } as const
 
 export type CvCertificationScalarFieldEnum = (typeof CvCertificationScalarFieldEnum)[keyof typeof CvCertificationScalarFieldEnum]
+
+
+export const JobScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  company: 'company',
+  location: 'location',
+  salary: 'salary',
+  jobType: 'jobType',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]
 
 
 export const SortOrder = {

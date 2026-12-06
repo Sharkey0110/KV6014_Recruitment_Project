@@ -77,3 +77,8 @@ export type Education = Prisma.EducationModel
  * 
  */
 export type CvCertification = Prisma.CvCertificationModel
+/**
+ * Model Job
+ * 
+ */
+export type Job = Prisma.JobModel
