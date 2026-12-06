@@ -33,7 +33,7 @@ export default async function EditCvPage({ params }: { params: Promise<{ id: str
       prisma.certification.findMany({ orderBy: { name: "asc" } }),
     ]);
 
-  // Database values -> form values (everything becomes a string)
+
   const initial: CvInput = {
     fullName: cv?.fullName || user?.fullName || "",
     email: cv?.email || user?.primaryEmailAddress?.emailAddress || "",

@@ -6,7 +6,6 @@ import type { CvInput } from "@/lib/cvSchema";
 import { EMPLOYMENT_TYPES, type CvOptions } from "@/lib/cvOptions";
 import { SelectField, TextField, TextAreaField } from "./CvFields";
 
-
 //EDIT
 export function JobEdit({
   index, options, onRemove,
@@ -19,23 +18,30 @@ export function JobEdit({
   const skills = useFieldArray({ control, name: `experiences.${index}.skills` });
 
   return (
-    <div className="space-y-4 rounded border p-4">
-      <SelectField name={`experiences.${index}.jobTitleId`} label="Job title" options={options.jobTitles} />
-      <SelectField name={`experiences.${index}.companyId`} label="Company" options={options.companies} />
-      <SelectField name={`experiences.${index}.employmentType`} label="Employment type" options={EMPLOYMENT_TYPES} />
-      <TextField name={`experiences.${index}.startDate`} label="Start date" type="date" />
-      <TextField name={`experiences.${index}.endDate`} label="End date (leave empty if current)" type="date" />
+    <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <SelectField name={`experiences.${index}.jobTitleId`} label="Job title" options={options.jobTitles} />
+        <SelectField name={`experiences.${index}.companyId`} label="Company" options={options.companies} />
+        <SelectField name={`experiences.${index}.employmentType`} label="Employment type" options={EMPLOYMENT_TYPES} />
+        <div />
+        <TextField name={`experiences.${index}.startDate`} label="Start date" type="date" />
+        <TextField name={`experiences.${index}.endDate`} label="End date (empty if current)" type="date" />
+      </div>
 
       <div className="space-y-2">
         <p className="text-sm font-medium">Skills used in this job</p>
-        {skills.fields.map((item, i) => (
-          <div key={item.id} className="flex items-end gap-2">
-            <SelectField name={`experiences.${index}.skills.${i}.skillId`} label="Skill" options={options.skills} />
-            <Button type="button" variant="outline" onClick={() => skills.remove(i)}>
-              Remove
-            </Button>
-          </div>
-        ))}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {skills.fields.map((item, i) => (
+            <div key={item.id} className="flex items-end gap-2">
+              <div className="flex-1">
+                <SelectField name={`experiences.${index}.skills.${i}.skillId`} label="Skill" options={options.skills} />
+              </div>
+              <Button type="button" variant="outline" onClick={() => skills.remove(i)}>
+                Remove
+              </Button>
+            </div>
+          ))}
+        </div>
         <Button type="button" variant="outline" onClick={() => skills.append({ skillId: "" })}>
           Add skill
         </Button>
@@ -50,7 +56,6 @@ export function JobEdit({
   );
 }
 
-
 //VIEW
 export function JobView({ job }: {
   job: {
@@ -64,11 +69,27 @@ export function JobView({ job }: {
   };
 }) {
   return (
-    <div className="rounded border p-4">
-      <h3 className="font-semibold">{job.title} at {job.company}</h3>
-      <p>{job.type} · {job.startDate} to {job.endDate ?? "Present"}</p>
-      {job.skills.length > 0 && <p>Skills: {job.skills.join(", ")}</p>}
-      {job.details && <p>{job.details}</p>}
-    </div>
+    <article className="rounded-lg border border-gray-200 p-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h3 className="text-lg font-bold">{job.title}</h3>
+          <p className="font-medium text-gray-700">{job.company}</p>
+        </div>
+        <span className="w-fit rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
+          {job.type}
+        </span>
+      </div>
+      <p className="mt-2 text-sm text-gray-600">
+        {job.startDate} to {job.endDate ?? "Present"}
+      </p>
+      {job.skills.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {job.skills.map((s) => (
+            <span key={s} className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">{s}</span>
+          ))}
+        </div>
+      )}
+      {job.details && <p className="mt-3 leading-6">{job.details}</p>}
+    </article>
   );
 }
