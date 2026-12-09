@@ -163,5 +163,6 @@ model Job {
   salary String
   jobType String
   description String
+  recruiterClerkId String?
   createdAt DateTime @default(now())
 }

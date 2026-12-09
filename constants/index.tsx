@@ -9,5 +9,6 @@ export const navByRole: Record<string, NavItem[]> = {
   recruiter: [
     { href: "/", label: "Home" },
     { href: "/candidates", label: "Candidates" },
+    { href: "/jobs/create", label: "Create Job" },
   ],
 };

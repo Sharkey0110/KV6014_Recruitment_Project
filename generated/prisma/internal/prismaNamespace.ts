@@ -1560,6 +1560,7 @@ export const JobScalarFieldEnum = {
   salary: 'salary',
   jobType: 'jobType',
   description: 'description',
+  recruiterClerkId: 'recruiterClerkId',
   createdAt: 'createdAt'
 } as const
 
