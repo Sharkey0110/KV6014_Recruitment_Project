@@ -30,6 +30,9 @@ export type ExperienceMinAggregateOutputType = {
   jobTitleId: string | null
   companyId: string | null
   employmentType: $Enums.EmploymentType | null
+  country: string | null
+  countryCode: string | null
+  city: string | null
   startDate: Date | null
   endDate: Date | null
   details: string | null
@@ -41,6 +44,9 @@ export type ExperienceMaxAggregateOutputType = {
   jobTitleId: string | null
   companyId: string | null
   employmentType: $Enums.EmploymentType | null
+  country: string | null
+  countryCode: string | null
+  city: string | null
   startDate: Date | null
   endDate: Date | null
   details: string | null
@@ -52,6 +58,9 @@ export type ExperienceCountAggregateOutputType = {
   jobTitleId: number
   companyId: number
   employmentType: number
+  country: number
+  countryCode: number
+  city: number
   startDate: number
   endDate: number
   details: number
@@ -65,6 +74,9 @@ export type ExperienceMinAggregateInputType = {
   jobTitleId?: true
   companyId?: true
   employmentType?: true
+  country?: true
+  countryCode?: true
+  city?: true
   startDate?: true
   endDate?: true
   details?: true
@@ -76,6 +88,9 @@ export type ExperienceMaxAggregateInputType = {
   jobTitleId?: true
   companyId?: true
   employmentType?: true
+  country?: true
+  countryCode?: true
+  city?: true
   startDate?: true
   endDate?: true
   details?: true
@@ -87,6 +102,9 @@ export type ExperienceCountAggregateInputType = {
   jobTitleId?: true
   companyId?: true
   employmentType?: true
+  country?: true
+  countryCode?: true
+  city?: true
   startDate?: true
   endDate?: true
   details?: true
@@ -171,6 +189,9 @@ export type ExperienceGroupByOutputType = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country: string | null
+  countryCode: string | null
+  city: string | null
   startDate: Date
   endDate: Date | null
   details: string | null
@@ -203,6 +224,9 @@ export type ExperienceWhereInput = {
   jobTitleId?: Prisma.StringFilter<"Experience"> | string
   companyId?: Prisma.StringFilter<"Experience"> | string
   employmentType?: Prisma.EnumEmploymentTypeFilter<"Experience"> | $Enums.EmploymentType
+  country?: Prisma.StringNullableFilter<"Experience"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"Experience"> | string | null
+  city?: Prisma.StringNullableFilter<"Experience"> | string | null
   startDate?: Prisma.DateTimeFilter<"Experience"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Experience"> | Date | string | null
   details?: Prisma.StringNullableFilter<"Experience"> | string | null
@@ -218,6 +242,9 @@ export type ExperienceOrderByWithRelationInput = {
   jobTitleId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   details?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -236,6 +263,9 @@ export type ExperienceWhereUniqueInput = Prisma.AtLeast<{
   jobTitleId?: Prisma.StringFilter<"Experience"> | string
   companyId?: Prisma.StringFilter<"Experience"> | string
   employmentType?: Prisma.EnumEmploymentTypeFilter<"Experience"> | $Enums.EmploymentType
+  country?: Prisma.StringNullableFilter<"Experience"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"Experience"> | string | null
+  city?: Prisma.StringNullableFilter<"Experience"> | string | null
   startDate?: Prisma.DateTimeFilter<"Experience"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Experience"> | Date | string | null
   details?: Prisma.StringNullableFilter<"Experience"> | string | null
@@ -251,6 +281,9 @@ export type ExperienceOrderByWithAggregationInput = {
   jobTitleId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   details?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -268,6 +301,9 @@ export type ExperienceScalarWhereWithAggregatesInput = {
   jobTitleId?: Prisma.StringWithAggregatesFilter<"Experience"> | string
   companyId?: Prisma.StringWithAggregatesFilter<"Experience"> | string
   employmentType?: Prisma.EnumEmploymentTypeWithAggregatesFilter<"Experience"> | $Enums.EmploymentType
+  country?: Prisma.StringNullableWithAggregatesFilter<"Experience"> | string | null
+  countryCode?: Prisma.StringNullableWithAggregatesFilter<"Experience"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Experience"> | string | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Experience"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Experience"> | Date | string | null
   details?: Prisma.StringNullableWithAggregatesFilter<"Experience"> | string | null
@@ -276,6 +312,9 @@ export type ExperienceScalarWhereWithAggregatesInput = {
 export type ExperienceCreateInput = {
   id?: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -291,6 +330,9 @@ export type ExperienceUncheckedCreateInput = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -300,6 +342,9 @@ export type ExperienceUncheckedCreateInput = {
 export type ExperienceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -315,6 +360,9 @@ export type ExperienceUncheckedUpdateInput = {
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -327,6 +375,9 @@ export type ExperienceCreateManyInput = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -335,6 +386,9 @@ export type ExperienceCreateManyInput = {
 export type ExperienceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -346,6 +400,9 @@ export type ExperienceUncheckedUpdateManyInput = {
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -367,6 +424,9 @@ export type ExperienceCountOrderByAggregateInput = {
   jobTitleId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   details?: Prisma.SortOrder
@@ -378,6 +438,9 @@ export type ExperienceMaxOrderByAggregateInput = {
   jobTitleId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   details?: Prisma.SortOrder
@@ -389,6 +452,9 @@ export type ExperienceMinOrderByAggregateInput = {
   jobTitleId?: Prisma.SortOrder
   companyId?: Prisma.SortOrder
   employmentType?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   details?: Prisma.SortOrder
@@ -550,6 +616,9 @@ export type ExperienceUpdateOneRequiredWithoutSkillsNestedInput = {
 export type ExperienceCreateWithoutJobTitleInput = {
   id?: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -563,6 +632,9 @@ export type ExperienceUncheckedCreateWithoutJobTitleInput = {
   cvId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -604,6 +676,9 @@ export type ExperienceScalarWhereInput = {
   jobTitleId?: Prisma.StringFilter<"Experience"> | string
   companyId?: Prisma.StringFilter<"Experience"> | string
   employmentType?: Prisma.EnumEmploymentTypeFilter<"Experience"> | $Enums.EmploymentType
+  country?: Prisma.StringNullableFilter<"Experience"> | string | null
+  countryCode?: Prisma.StringNullableFilter<"Experience"> | string | null
+  city?: Prisma.StringNullableFilter<"Experience"> | string | null
   startDate?: Prisma.DateTimeFilter<"Experience"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Experience"> | Date | string | null
   details?: Prisma.StringNullableFilter<"Experience"> | string | null
@@ -612,6 +687,9 @@ export type ExperienceScalarWhereInput = {
 export type ExperienceCreateWithoutCompanyInput = {
   id?: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -625,6 +703,9 @@ export type ExperienceUncheckedCreateWithoutCompanyInput = {
   cvId: string
   jobTitleId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -660,6 +741,9 @@ export type ExperienceUpdateManyWithWhereWithoutCompanyInput = {
 export type ExperienceCreateWithoutCvInput = {
   id?: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -673,6 +757,9 @@ export type ExperienceUncheckedCreateWithoutCvInput = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -708,6 +795,9 @@ export type ExperienceUpdateManyWithWhereWithoutCvInput = {
 export type ExperienceCreateWithoutSkillsInput = {
   id?: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -722,6 +812,9 @@ export type ExperienceUncheckedCreateWithoutSkillsInput = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -746,6 +839,9 @@ export type ExperienceUpdateToOneWithWhereWithoutSkillsInput = {
 export type ExperienceUpdateWithoutSkillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -760,6 +856,9 @@ export type ExperienceUncheckedUpdateWithoutSkillsInput = {
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -770,6 +869,9 @@ export type ExperienceCreateManyJobTitleInput = {
   cvId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -778,6 +880,9 @@ export type ExperienceCreateManyJobTitleInput = {
 export type ExperienceUpdateWithoutJobTitleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -791,6 +896,9 @@ export type ExperienceUncheckedUpdateWithoutJobTitleInput = {
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -802,6 +910,9 @@ export type ExperienceUncheckedUpdateManyWithoutJobTitleInput = {
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -812,6 +923,9 @@ export type ExperienceCreateManyCompanyInput = {
   cvId: string
   jobTitleId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -820,6 +934,9 @@ export type ExperienceCreateManyCompanyInput = {
 export type ExperienceUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -833,6 +950,9 @@ export type ExperienceUncheckedUpdateWithoutCompanyInput = {
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -844,6 +964,9 @@ export type ExperienceUncheckedUpdateManyWithoutCompanyInput = {
   cvId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -854,6 +977,9 @@ export type ExperienceCreateManyCvInput = {
   jobTitleId: string
   companyId: string
   employmentType: $Enums.EmploymentType
+  country?: string | null
+  countryCode?: string | null
+  city?: string | null
   startDate: Date | string
   endDate?: Date | string | null
   details?: string | null
@@ -862,6 +988,9 @@ export type ExperienceCreateManyCvInput = {
 export type ExperienceUpdateWithoutCvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -875,6 +1004,9 @@ export type ExperienceUncheckedUpdateWithoutCvInput = {
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -886,6 +1018,9 @@ export type ExperienceUncheckedUpdateManyWithoutCvInput = {
   jobTitleId?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   employmentType?: Prisma.EnumEmploymentTypeFieldUpdateOperationsInput | $Enums.EmploymentType
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -928,6 +1063,9 @@ export type ExperienceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   jobTitleId?: boolean
   companyId?: boolean
   employmentType?: boolean
+  country?: boolean
+  countryCode?: boolean
+  city?: boolean
   startDate?: boolean
   endDate?: boolean
   details?: boolean
@@ -944,6 +1082,9 @@ export type ExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   jobTitleId?: boolean
   companyId?: boolean
   employmentType?: boolean
+  country?: boolean
+  countryCode?: boolean
+  city?: boolean
   startDate?: boolean
   endDate?: boolean
   details?: boolean
@@ -958,6 +1099,9 @@ export type ExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   jobTitleId?: boolean
   companyId?: boolean
   employmentType?: boolean
+  country?: boolean
+  countryCode?: boolean
+  city?: boolean
   startDate?: boolean
   endDate?: boolean
   details?: boolean
@@ -972,12 +1116,15 @@ export type ExperienceSelectScalar = {
   jobTitleId?: boolean
   companyId?: boolean
   employmentType?: boolean
+  country?: boolean
+  countryCode?: boolean
+  city?: boolean
   startDate?: boolean
   endDate?: boolean
   details?: boolean
 }
 
-export type ExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cvId" | "jobTitleId" | "companyId" | "employmentType" | "startDate" | "endDate" | "details", ExtArgs["result"]["experience"]>
+export type ExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cvId" | "jobTitleId" | "companyId" | "employmentType" | "country" | "countryCode" | "city" | "startDate" | "endDate" | "details", ExtArgs["result"]["experience"]>
 export type ExperienceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cv?: boolean | Prisma.CvDefaultArgs<ExtArgs>
   jobTitle?: boolean | Prisma.JobTitleDefaultArgs<ExtArgs>
@@ -1010,6 +1157,9 @@ export type $ExperiencePayload<ExtArgs extends runtime.Types.Extensions.Internal
     jobTitleId: string
     companyId: string
     employmentType: $Enums.EmploymentType
+    country: string | null
+    countryCode: string | null
+    city: string | null
     startDate: Date
     endDate: Date | null
     details: string | null
@@ -1445,6 +1595,9 @@ export interface ExperienceFieldRefs {
   readonly jobTitleId: Prisma.FieldRef<"Experience", 'String'>
   readonly companyId: Prisma.FieldRef<"Experience", 'String'>
   readonly employmentType: Prisma.FieldRef<"Experience", 'EmploymentType'>
+  readonly country: Prisma.FieldRef<"Experience", 'String'>
+  readonly countryCode: Prisma.FieldRef<"Experience", 'String'>
+  readonly city: Prisma.FieldRef<"Experience", 'String'>
   readonly startDate: Prisma.FieldRef<"Experience", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Experience", 'DateTime'>
   readonly details: Prisma.FieldRef<"Experience", 'String'>

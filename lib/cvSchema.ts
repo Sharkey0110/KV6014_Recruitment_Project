@@ -22,6 +22,8 @@ export const cvSchema = z.object({
       employmentType: z.enum([
         "FULL_TIME", "PART_TIME", "CONTRACT", "FREELANCE", "INTERNSHIP", "APPRENTICESHIP",
       ]),
+      countryCode: z.string(),
+      city: z.string(),
       startDate: required,
       endDate: z.string(), // empty = current job
       details: z.string(),

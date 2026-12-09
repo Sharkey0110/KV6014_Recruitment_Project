@@ -5,11 +5,24 @@ import { prisma } from "@/lib/prisma";
 import { EMPLOYMENT_TYPES, EDUCATION_LEVELS, labelFor } from "@/lib/cvOptions";
 import { JobView } from "@/components/shared/JobSection";
 import { EducationView } from "@/components/shared/EducationSection";
+import { Suspense } from "react";
+import { connection } from "next/server";
+
+
 
 const formatMonth = (d: Date) =>
   d.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 
-export default async function ViewCvPage({ params }: { params: Promise<{ id: string }> }) {
+export default function ViewCvPage({ params }: { params: Promise<{ id: string }> }) {
+  return (
+    <Suspense fallback={<p className="p-6">Loading CV...</p>}>
+      <CvContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CvContent({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
   const { id } = await params;
   const { userId } = await auth();
 
@@ -58,6 +71,8 @@ return (
               job={{
                 title: e.jobTitle.name,
                 company: e.company.name,
+                countryCode: e.countryCode,
+                city: e.city,
                 type: labelFor(EMPLOYMENT_TYPES, e.employmentType),
                 startDate: formatMonth(e.startDate),
                 endDate: e.endDate ? formatMonth(e.endDate) : null,

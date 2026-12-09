@@ -43,6 +43,8 @@ export async function saveCv(input: CvInput) {
             jobTitleId: e.jobTitleId,
             companyId: e.companyId,
             employmentType: e.employmentType,
+            countryCode: e.countryCode || null,
+            city: e.city || null,
             startDate: new Date(e.startDate),
             endDate: e.endDate ? new Date(e.endDate) : null,
             details: e.details || null,

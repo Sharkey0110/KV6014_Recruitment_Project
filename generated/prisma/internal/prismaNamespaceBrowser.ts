@@ -163,6 +163,9 @@ export const ExperienceScalarFieldEnum = {
   jobTitleId: 'jobTitleId',
   companyId: 'companyId',
   employmentType: 'employmentType',
+  country: 'country',
+  countryCode: 'countryCode',
+  city: 'city',
   startDate: 'startDate',
   endDate: 'endDate',
   details: 'details'

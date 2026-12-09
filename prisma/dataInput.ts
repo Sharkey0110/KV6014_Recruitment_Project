@@ -9,14 +9,64 @@ const prisma = new PrismaClient({
 });
 
 async function main(){
-  await prisma.skill.createMany({
-    skipDuplicates: true,
-    data: ["TypeScript", "Accounting", "Gardening", "Tutoring", "Game Design", "finnance"].map((name) => ({ name }))
+  
+
+const skillsByCategory = {
+  "Programming": [
+    "Python", "Java", "C", "C++", "C#", "JavaScript",
+    "TypeScript", "PHP", "Go", "Rust"
+  ],
+  "Web Development": [
+    "HTML", "CSS", "React", "Next.js", "Node.js",
+    "Angular", "Vue.js", "Tailwind CSS"
+  ],
+  "Databases": [
+    "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis"
+  ],
+  "Cloud & DevOps": [
+    "AWS", "Microsoft Azure", "Docker", "Kubernetes",
+    "Git", "GitHub", "CI/CD"
+  ],
+  "Data & AI": [
+    "Pandas", "NumPy", "TensorFlow", "PyTorch",
+    "Machine Learning", "Power BI", "Tableau"
+  ],
+  "Design": [
+    "Figma", "Adobe Photoshop", "Adobe Illustrator",
+    "UI/UX Design", "Graphic Design"
+  ],
+  "Business & Finance": [
+    "Accounting", "Finance", "Financial Analysis",
+    "Budgeting", "Microsoft Excel"
+  ],
+  "Communication & Management": [
+    "Communication", "Teamwork", "Leadership",
+    "Problem Solving", "Project Management"
+  ],
+  "Other": [
+    "Gardening", "Tutoring", "Game Design"
+  ]
+};
+
+await prisma.skill.createMany({
+  skipDuplicates: true,
+  data: Object.entries(skillsByCategory).flatMap(
+    ([category, names]) =>
+      names.map((name) => ({ name, category }))
+  ),
+});
+
+for (const [category, names] of Object.entries(skillsByCategory)) {
+  await prisma.skill.updateMany({
+    where: { name: { in: names } },
+    data: { category },
   });
+}
+
 
   await prisma.jobTitle.createMany({
     skipDuplicates: true,
-    data: ["Software Developer", "Barrista", "Junior Mechanic", "IT Support"].map((name) => ({ name }))
+    data: ["Software Developer", "Barista", "Junior Mechanic", "IT Support"].map((name) => ({ name }))
   });
 
   await prisma.company.createMany({

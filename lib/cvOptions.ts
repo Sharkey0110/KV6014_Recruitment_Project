@@ -1,4 +1,8 @@
-export type Option = { value: string; label: string };
+export type Option = {
+  value: string;
+  label: string;
+  category?: string | null;
+};
 
 export type CvOptions = {
   skills: Option[];

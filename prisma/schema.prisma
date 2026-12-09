@@ -110,6 +110,9 @@ model Experience {
   companyId String
   company Company @relation(fields: [companyId], references: [id])
   employmentType EmploymentType
+  country     String?
+  countryCode String?
+  city        String?
   startDate DateTime
   endDate DateTime? 
   details String?         
