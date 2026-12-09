@@ -39,10 +39,12 @@ async function main(){
     data: [
       { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services" },
       { name: "Azure Fundamentals", issuer: "Microsoft" },
+      { name: "Azure Administrator Associate", issuer: "Microsoft" },
       { name: "Google IT Support Professional Certificate", issuer: "Google" },
       { name: "CompTIA A+", issuer: "CompTIA" },
       { name: "Cisco Certified Network Associate", issuer: "Cisco" },
       { name: "Project Management Professional", issuer: "PMI" },
+      { name: "Google Associate Cloud Engineer", issuer: "Google Cloud" },
     ],
   });
 }
