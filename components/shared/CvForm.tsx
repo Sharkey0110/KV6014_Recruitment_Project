@@ -14,8 +14,8 @@ import { EducationEdit } from "@/components/shared/EducationSection";
 import { saveCv } from "@/lib/cvActions";
 
 const EMPTY_JOB: CvInput["experiences"][number] = {
-  jobTitleId: "", companyId: "", employmentType: "FULL_TIME",
-  startDate: "", endDate: "", details: "", skills: [],
+  jobTitleId: "", companyId: "", employmentType: "FULL_TIME", countryCode: "", city: "",startDate: "", endDate: "",details: "", 
+  skills: [],
 };
 const EMPTY_EDUCATION: CvInput["education"][number] = {
   institutionId: "", fieldId: "", level: "BACHELORS",

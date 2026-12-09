@@ -43,6 +43,8 @@ export default async function EditCvPage({ params }: { params: Promise<{ id: str
       jobTitleId: e.jobTitleId,
       companyId: e.companyId,
       employmentType: e.employmentType,
+      countryCode: e.countryCode ?? "",
+      city: e.city ?? "",
       startDate: dateOnly(e.startDate),
       endDate: e.endDate ? dateOnly(e.endDate) : "",
       details: e.details ?? "",

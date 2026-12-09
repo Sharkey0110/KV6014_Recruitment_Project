@@ -1,11 +1,13 @@
 "use client";
 
+import { Country } from "country-state-city";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import type { CvInput } from "@/lib/cvSchema";
 import { EMPLOYMENT_TYPES, type CvOptions } from "@/lib/cvOptions";
 import { SelectField, TextField, TextAreaField } from "./CvFields";
 import SkillSelector from "./SkillSelector";
+import LocationSelector from "./LocationSelector";
 
 //EDIT
 export function JobEdit({
@@ -15,8 +17,10 @@ export function JobEdit({
   options: CvOptions;
   onRemove: () => void;
 }) {
-  const { control } = useFormContext<CvInput>();
+  const { control, watch, setValue } = useFormContext<CvInput>();
   const skills = useFieldArray({ control, name: `experiences.${index}.skills` });
+  const countryCode = watch(`experiences.${index}.countryCode`);
+  const city = watch(`experiences.${index}.city`);
 
   return (
     <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
@@ -28,6 +32,18 @@ export function JobEdit({
         <TextField name={`experiences.${index}.startDate`} label="Start date" type="date" />
         <TextField name={`experiences.${index}.endDate`} label="End date (empty if current)" type="date" />
       </div>
+
+    <LocationSelector
+  country={countryCode}
+  city={city}
+  onCountryChange={(code) => {
+    setValue(`experiences.${index}.countryCode`, code);
+    setValue(`experiences.${index}.city`, "");
+  }}
+  onCityChange={(value) => {
+    setValue(`experiences.${index}.city`, value);
+  }}
+/>
 
       <div className="space-y-2">
   <p className="text-sm font-medium">Skills used in this job</p>
@@ -55,6 +71,8 @@ export function JobView({ job }: {
   job: {
     title: string;
     company: string;
+    countryCode: string | null;
+    city: string | null;
     type: string;
     startDate: string;
     endDate: string | null; // null = current
@@ -62,12 +80,20 @@ export function JobView({ job }: {
     details: string | null;
   };
 }) {
+  const countryName = job.countryCode
+  ? Country.getCountryByCode(job.countryCode)?.name
+  : null;
   return (
     <article className="rounded-lg border border-gray-200 p-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-lg font-bold">{job.title}</h3>
           <p className="font-medium text-gray-700">{job.company}</p>
+          {(job.city || countryName) && (
+  <p className="text-sm text-gray-500">
+    {[job.city, countryName].filter(Boolean).join(", ")}
+  </p>
+)}
         </div>
         <span className="w-fit rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">
           {job.type}
