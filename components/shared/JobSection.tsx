@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { CvInput } from "@/lib/cvSchema";
 import { EMPLOYMENT_TYPES, type CvOptions } from "@/lib/cvOptions";
 import { SelectField, TextField, TextAreaField } from "./CvFields";
+import SkillSelector from "./SkillSelector";
 
 //EDIT
 export function JobEdit({
@@ -29,22 +30,15 @@ export function JobEdit({
       </div>
 
       <div className="space-y-2">
-        <p className="text-sm font-medium">Skills used in this job</p>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {skills.fields.map((item, i) => (
-            <div key={item.id} className="flex items-end gap-2">
-              <div className="flex-1">
-                <SelectField name={`experiences.${index}.skills.${i}.skillId`} label="Skill" options={options.skills} />
-              </div>
-              <Button type="button" variant="outline" onClick={() => skills.remove(i)}>
-                Remove
-              </Button>
-            </div>
-          ))}
-        </div>
-        <Button type="button" variant="outline" onClick={() => skills.append({ skillId: "" })}>
-          Add skill
-        </Button>
+  <p className="text-sm font-medium">Skills used in this job</p>
+
+  <SkillSelector
+    options={options.skills}
+    selectedIds={skills.fields.map((field) => field.skillId)}
+    onChange={(ids) => {
+      skills.replace(ids.map((skillId) => ({ skillId })));
+    }}
+  />
       </div>
 
       <TextAreaField name={`experiences.${index}.details`} label="Details" />
