@@ -33,6 +33,19 @@ async function main(){
     skipDuplicates: true,
     data: ["Computer Science", "Chemistry", "Eletrical Enginnering", "Law"].map((name) => ({ name}))
   });
+
+  await prisma.certification.createMany({
+    skipDuplicates: true,
+    data: [
+      { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services" },
+      { name: "Azure Fundamentals", issuer: "Microsoft" },
+      { name: "Google IT Support Professional Certificate", issuer: "Google" },
+      { name: "CompTIA A+", issuer: "CompTIA" },
+      { name: "Cisco Certified Network Associate", issuer: "Cisco" },
+      { name: "Project Management Professional", issuer: "PMI" },
+    ],
+  });
 }
+
 
 main().finally(() => prisma.$disconnect())
