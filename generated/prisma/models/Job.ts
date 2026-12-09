@@ -32,6 +32,7 @@ export type JobMinAggregateOutputType = {
   salary: string | null
   jobType: string | null
   description: string | null
+  recruiterClerkId: string | null
   createdAt: Date | null
 }
 
@@ -43,6 +44,7 @@ export type JobMaxAggregateOutputType = {
   salary: string | null
   jobType: string | null
   description: string | null
+  recruiterClerkId: string | null
   createdAt: Date | null
 }
 
@@ -54,6 +56,7 @@ export type JobCountAggregateOutputType = {
   salary: number
   jobType: number
   description: number
+  recruiterClerkId: number
   createdAt: number
   _all: number
 }
@@ -67,6 +70,7 @@ export type JobMinAggregateInputType = {
   salary?: true
   jobType?: true
   description?: true
+  recruiterClerkId?: true
   createdAt?: true
 }
 
@@ -78,6 +82,7 @@ export type JobMaxAggregateInputType = {
   salary?: true
   jobType?: true
   description?: true
+  recruiterClerkId?: true
   createdAt?: true
 }
 
@@ -89,6 +94,7 @@ export type JobCountAggregateInputType = {
   salary?: true
   jobType?: true
   description?: true
+  recruiterClerkId?: true
   createdAt?: true
   _all?: true
 }
@@ -173,6 +179,7 @@ export type JobGroupByOutputType = {
   salary: string
   jobType: string
   description: string
+  recruiterClerkId: string | null
   createdAt: Date
   _count: JobCountAggregateOutputType | null
   _min: JobMinAggregateOutputType | null
@@ -205,6 +212,7 @@ export type JobWhereInput = {
   salary?: Prisma.StringFilter<"Job"> | string
   jobType?: Prisma.StringFilter<"Job"> | string
   description?: Prisma.StringFilter<"Job"> | string
+  recruiterClerkId?: Prisma.StringNullableFilter<"Job"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
 }
 
@@ -216,6 +224,7 @@ export type JobOrderByWithRelationInput = {
   salary?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  recruiterClerkId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -230,6 +239,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   salary?: Prisma.StringFilter<"Job"> | string
   jobType?: Prisma.StringFilter<"Job"> | string
   description?: Prisma.StringFilter<"Job"> | string
+  recruiterClerkId?: Prisma.StringNullableFilter<"Job"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
 }, "id">
 
@@ -241,6 +251,7 @@ export type JobOrderByWithAggregationInput = {
   salary?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  recruiterClerkId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.JobCountOrderByAggregateInput
   _max?: Prisma.JobMaxOrderByAggregateInput
@@ -258,6 +269,7 @@ export type JobScalarWhereWithAggregatesInput = {
   salary?: Prisma.StringWithAggregatesFilter<"Job"> | string
   jobType?: Prisma.StringWithAggregatesFilter<"Job"> | string
   description?: Prisma.StringWithAggregatesFilter<"Job"> | string
+  recruiterClerkId?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
 }
 
@@ -269,6 +281,7 @@ export type JobCreateInput = {
   salary: string
   jobType: string
   description: string
+  recruiterClerkId?: string | null
   createdAt?: Date | string
 }
 
@@ -280,6 +293,7 @@ export type JobUncheckedCreateInput = {
   salary: string
   jobType: string
   description: string
+  recruiterClerkId?: string | null
   createdAt?: Date | string
 }
 
@@ -291,6 +305,7 @@ export type JobUpdateInput = {
   salary?: Prisma.StringFieldUpdateOperationsInput | string
   jobType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  recruiterClerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -302,6 +317,7 @@ export type JobUncheckedUpdateInput = {
   salary?: Prisma.StringFieldUpdateOperationsInput | string
   jobType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  recruiterClerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -313,6 +329,7 @@ export type JobCreateManyInput = {
   salary: string
   jobType: string
   description: string
+  recruiterClerkId?: string | null
   createdAt?: Date | string
 }
 
@@ -324,6 +341,7 @@ export type JobUpdateManyMutationInput = {
   salary?: Prisma.StringFieldUpdateOperationsInput | string
   jobType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  recruiterClerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -335,6 +353,7 @@ export type JobUncheckedUpdateManyInput = {
   salary?: Prisma.StringFieldUpdateOperationsInput | string
   jobType?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  recruiterClerkId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -346,6 +365,7 @@ export type JobCountOrderByAggregateInput = {
   salary?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  recruiterClerkId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -357,6 +377,7 @@ export type JobMaxOrderByAggregateInput = {
   salary?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  recruiterClerkId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -368,6 +389,7 @@ export type JobMinOrderByAggregateInput = {
   salary?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  recruiterClerkId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -381,6 +403,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   salary?: boolean
   jobType?: boolean
   description?: boolean
+  recruiterClerkId?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["job"]>
 
@@ -392,6 +415,7 @@ export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   salary?: boolean
   jobType?: boolean
   description?: boolean
+  recruiterClerkId?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["job"]>
 
@@ -403,6 +427,7 @@ export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   salary?: boolean
   jobType?: boolean
   description?: boolean
+  recruiterClerkId?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["job"]>
 
@@ -414,10 +439,11 @@ export type JobSelectScalar = {
   salary?: boolean
   jobType?: boolean
   description?: boolean
+  recruiterClerkId?: boolean
   createdAt?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "company" | "location" | "salary" | "jobType" | "description" | "createdAt", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "company" | "location" | "salary" | "jobType" | "description" | "recruiterClerkId" | "createdAt", ExtArgs["result"]["job"]>
 
 export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Job"
@@ -430,6 +456,7 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     salary: string
     jobType: string
     description: string
+    recruiterClerkId: string | null
     createdAt: Date
   }, ExtArgs["result"]["job"]>
   composites: {}
@@ -861,6 +888,7 @@ export interface JobFieldRefs {
   readonly salary: Prisma.FieldRef<"Job", 'String'>
   readonly jobType: Prisma.FieldRef<"Job", 'String'>
   readonly description: Prisma.FieldRef<"Job", 'String'>
+  readonly recruiterClerkId: Prisma.FieldRef<"Job", 'String'>
   readonly createdAt: Prisma.FieldRef<"Job", 'DateTime'>
 }
     
