@@ -29,3 +29,5 @@ SMS VERIFICATION CODE: 42424
 
 By the time you view this project as a dev project, the free subscription of supabase may of closed our project for inactivity, reducing database functionality such as reading and writing, this can be easily re toggled by Jack if he is notified via his student email
 
+github URL: Sharkey0110/KV6014_Recruitment_Project
+
